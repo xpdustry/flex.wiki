@@ -34,7 +34,7 @@ player.sendMessage(result); // "Hello Anuke, today is Monday"
 In the case a processor is not found or if it returns null due to an error,
 it will not interpolate the placeholder, leaving it as it is in the result text.
 
-## Builtin processors
+## Built-ins
 
 - **argument**: `%argument:<namespace>:<name>%`. Will retrieve an entry from the placeholder arguments and call `toString` on it. Fails if not found.
 
