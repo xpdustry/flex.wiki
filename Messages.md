@@ -2,7 +2,7 @@
 
 The message API allows you to filter and process messages asynchronously.
 
-Commands are also supported, in case you don't want to log sensitive information, like a player entering `/login <username> <password>`.
+Commands are also supported, in case you don't want to log sensitive information.
 
 Here is a simple example showcasing how to use the API to redirect the /t command to flex.
 
@@ -55,4 +55,42 @@ FlexAPI.get()
 
 Like placeholders processors, plus a priority parameter, so you can apply your filters first and processing last.
 
-> You don't want to translate the messages of a muted player do you ?
+You don't want to translate the messages of a muted player do you ?
+
+Here is an example where we keep dead players from talking.
+
+```java
+import arc.Core;
+import com.xpdustry.distributor.api.audience.PlayerAudience;
+import com.xpdustry.flex.FlexAPI;
+import com.xpdustry.flex.message.MessageContext;
+
+// The processor is returning a future that will run on the main thread since we are reading live data
+FlexAPI.get().getMessages().register("no_deads", context -> CompletableFuture.supplyAsync(
+        () -> {
+            if (context.getKind() == MessageContext.Kind.CHAT
+                    && context.isFiltering()
+                    && context.getSender() instanceof PlayerAudience player
+                    && player.getPlayer().unit().dead()) {
+                player.sendMessage(text("You can't send messages while dead."));
+                return null;
+            } else {
+                return context.getMessage();
+            }
+        }
+        , Core.app::post));
+```
+
+Another example where we strip login information assuming you have a command `/login` instead of `/login <username> <password>`.
+
+> If you do the latter, please use text input to obtain the player password.
+
+```java
+FlexAPI.get().getMessages().register("strip_login_info", context ->
+        CompletableFuture.completedFuture(
+                context.getKind() == MessageContext.Kind.COMMAND
+                        && context.isFiltering()
+                        && context.getMessage().split("\\.", 2)[0].equalsIgnoreCase("login")
+                                ? "login"
+                                : context.getMessage()));
+``` 
