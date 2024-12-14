@@ -57,6 +57,9 @@ it will not interpolate the placeholder, leaving it as it is in the result text.
 
 - **permission**: `%permission:<permission>%`. Check whether the audience has a given permission, if yes, the permission is returned, otherwise it fails. This processor is intended for template filters.
 
+- **template**: `%template:<name>%`. Use a predefined template, fails if it does not exists.
+  Templates can either be defined in the plugin configuration or in code with the `TemplateManager` obtainable via `FlexAPI.get().getTemplates()`.
+
 ## Register
 
 It's quite simple, here's an example showcasing a processor that reverses the name of the subject:
