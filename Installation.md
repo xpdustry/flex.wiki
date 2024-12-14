@@ -36,22 +36,36 @@ hooks:
     # The update interval of the name hook
     update-interval: "500ms"
 
-# Translator configuration (3 back-ends are supported)
+# Translator configuration
 translator:
-  # The default back-end, all translations will fail
-  "None"
-  
-  # DeepL, commercial translation solution (https://www.deepl.com)
-  # Provides excellent quality translations, their free tier is ideal for small to medium activity servers
-  # Your DeepL API token
-  deepl-token: "xxx"
+  # Whether the built-in message translation processor should be registered
+  register-message-processor: true
+  # The translation backend, choose
+  backend:
+    # The default back-end, all translations will fail
+    "None"
 
-  # LibreTranslate, self-hosted translation solution (https://github.com/LibreTranslate/LibreTranslate)
-  # Translation quality is medium, ideal for high activity servers with the means to host an instance
-  # The LibreTranslate API endpoint
-  lt-endpoint: "https://translation.example.com/"
-  # Your LibreTranslate API token (optional if you use one of the free instances
-  lt-token: "xxx"
+    # A caching translator, I heavily recommend that you use it to wrap one of the concrete translators below
+    # How much time a successful translation should be cached
+    success-retention: "10m"
+    # How much time a failed translation should be cached
+    failure-retention: "10s"
+    # The maximum size of cached translations
+    maximum-size: 1000
+    # The wrapped translator whose results are cached
+    caching-translator: "..."
+  
+    # DeepL, commercial translation solution (https://www.deepl.com)
+    # Provides excellent quality translations, their free tier is ideal for small to medium activity servers
+    # Your DeepL API token
+    deepl-api-key: "xxx"
+
+    # LibreTranslate, self-hosted translation solution (https://github.com/LibreTranslate/LibreTranslate)
+    # Translation quality is medium, ideal for high activity servers with the means to host an instance
+    # The LibreTranslate API endpoint
+    lt-endpoint: "https://translation.example.com/"
+    # Your LibreTranslate API token (optional if you use one of the free instances
+    lt-api-key: "xxx"
 
 # Statically defined templates
 templates:
