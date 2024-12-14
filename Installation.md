@@ -90,3 +90,17 @@ templates:
         text: "[red]<ADMIN> "
       - text: "[%player:color%]%player:name_colored%"
 ```
+
+## Development
+
+Simply add the following in your build script to compile with flex api.
+
+```groovy
+repositories {
+    maven("https://maven.xpdustry.com/releases")
+}
+
+dependencies {
+    compileOnly("com.xpdustry:flex:$VERSION")
+}
+```
