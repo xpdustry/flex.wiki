@@ -80,3 +80,11 @@ dependencies {
     compileOnly("com.xpdustry:flex:$VERSION")
 }
 ```
+
+And make sure flex is loaded before your plugin by adding the following in your `plugin.json`.
+
+```json
+{
+    "dependencies": [ "flex" ]
+}
+```
