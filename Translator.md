@@ -49,7 +49,7 @@ DeepL provides high quality translations and a free tier of 500 000 characters.
 Ideal for small to medium sized servers.
 
 ```yaml
-# Your DeepL API token
+# Your DeepL API key
 deepl-api-key: "xxx"
 ```
 
@@ -70,7 +70,7 @@ Provides medium quality translations, which can do the job. But has poor languag
 ```yaml
 # Your LibreTranslate API endpoint
 lt-endpoint: "https://translation.example.com/"
-# Your LibreTranslate API token (optional if you use one of the free instances
+# Your LibreTranslate API key (optional if you use a instance)
 lt-api-key: "xxx"
 ```
 
