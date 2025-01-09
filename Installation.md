@@ -43,6 +43,15 @@ translator:
   # The translation backend, more details at "https://github.com/xpdustry/flex/wiki/Translator"
   backend: "None"
 
+# Message pipeline configuration
+messages:
+  # Foo client has a few quirks regarding chat handling:
+  # - It appends invisible characters at the end of messages, invisible to clients but not the server or other receivers.
+  # - It does not use the chat formatting provided by flex (or even the vanilla chat formatter).
+  # This option fixes these issues at the expense of disabling some foo client features.
+  # Enabled by default
+  foo-client-compatibility: true
+
 # Statically defined templates
 templates:
   # The name of your template
