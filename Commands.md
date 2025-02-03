@@ -1,3 +1,3 @@
-## /flex-reload
+## `/flex-reload`
 
-This console command reloads the `translator.backend` and `templates` configurations.
+This console command reloads flex configuration for supported sub-modules.
