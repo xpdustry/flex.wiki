@@ -35,6 +35,9 @@ hooks:
     enabled: false
     # The update interval of the name hook
     update-interval: "500ms"
+    # A fail-safe in case your placeholder pipeline continually makes the player name grow.
+    # If a name goes beyond that size, it will be reset to the original player name.
+    maximum-name-size: 512
 
 # Translator configuration
 translator:
