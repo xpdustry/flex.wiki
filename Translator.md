@@ -14,10 +14,10 @@ final Player player = /* get player */;
 final var text = "Hello";
 final var sourceLocale = Locale.ENGLISH;
 final var targetLocale = Locale.FRENCH;
-FlexAPI.get().getTranslator().translate(text, sourceLocale, targetLocale).whenComplete((result, throwable) -> {
+FlexAPI.get().getTranslator().translateDetecting(text, sourceLocale, targetLocale).whenComplete((result, throwable) -> {
     // The translation succeeded, send the result to the player
     if (result != null) {
-        player.sendMessage(result); // Bonjour
+        player.sendMessage(result.getText()); // Bonjour
         return;
     }
     // The translation failed, if its not one of the expected exceptions from the translator, log it
@@ -28,6 +28,9 @@ FlexAPI.get().getTranslator().translate(text, sourceLocale, targetLocale).whenCo
     player.sendMessage(text);
 });
 ```
+
+If the underlying translator supports it, it also possible to auto detect the language.
+Simply use `Translator.AUTO_DETECT` as the source locale.
 
 ## Configuration
 
